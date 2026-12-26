@@ -268,7 +268,7 @@ const GROUP_START_TOLERANCE: f64 = 1.0;
 
 fn group_start(exit: &TaskExit, at: f64) -> Option<f64> {
     exit.has_thread_group()
-        .then(|| at - exit.group_elapsed_us as f64 / 1e6)
+        .then_some(at - exit.group_elapsed_us as f64 / 1e6)
 }
 
 impl Partial {
