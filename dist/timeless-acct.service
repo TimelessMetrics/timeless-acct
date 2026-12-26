@@ -16,7 +16,7 @@
 
 [Unit]
 Description=timeless-acct: system and process accounting history
-Documentation=https://github.com/awksedgreep/timeless-acct
+Documentation=https://github.com/TimelessMetrics/timeless-acct
 After=network-online.target time-sync.target
 Wants=network-online.target
 

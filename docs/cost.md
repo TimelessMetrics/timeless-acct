@@ -1,6 +1,6 @@
 # What it costs
 
-Measured with timeless-libsql 0.8, at the default intervals, on a 22-CPU workstation running a
+Measured with timeless-sqlite 0.8, at the default intervals, on a 22-CPU workstation running a
 desktop, a browser, a dozen containers, and a Rust build: about 530
 processes, 190 of them old enough for series of their own, 74 units, and
 between 13 and 30 processes ending every second.
@@ -44,9 +44,9 @@ A server that ends fewer processes will be well under it.
 
 The rollups cost more than the samples they are made of, at one small
 chunk per series per hour, and the catalog was never emptied. Both were
-fixed in timeless-libsql 0.8.7
-([#81](https://github.com/awksedgreep/timeless-libsql/issues/81),
-[#82](https://github.com/awksedgreep/timeless-libsql/issues/82)), after
+fixed in timeless-sqlite 0.8.7
+([#81](https://github.com/TimelessMetrics/timeless-sqlite/issues/81),
+[#82](https://github.com/TimelessMetrics/timeless-sqlite/issues/82)), after
 these figures: the rollup rows are about half, and a series goes with its
 last rollup instead of staying.
 
@@ -73,10 +73,10 @@ index of that store, and grows with it.
 A process that lives for thirty seconds is fifteen series, so the number
 of series is the number of processes there have been, and not the number
 there are. The workstation above made between 1,000 and 4,000 series an
-hour. At 1.9 KB each that is 50 to 180 MB a day. Before timeless-libsql
+hour. At 1.9 KB each that is 50 to 180 MB a day. Before timeless-sqlite
 0.8.7 it did not level off: retention removed a series' data and left the
 series. Since
-[timeless-libsql#82](https://github.com/awksedgreep/timeless-libsql/issues/82)
+[timeless-sqlite#82](https://github.com/TimelessMetrics/timeless-sqlite/issues/82)
 a series goes with its last rollup chunk, which at the defaults is after
 180 days: 3 to 10 GB of memory at the most, on this workstation, and a
 tenth of that on a server that ends few processes.

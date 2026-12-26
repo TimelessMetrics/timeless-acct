@@ -5,12 +5,12 @@ edition = "2021"
 # The oldest the locked dependencies build with; CI builds with it.
 rust-version = "1.88"
 license = "MIT"
-description = "Linux system and process accounting history in timeless-libsql: sar-style system stats, per-process series, and an exit record for every process — with rewind."
-repository = "https://github.com/awksedgreep/timeless-acct"
+description = "Linux system and process accounting history in timeless-sqlite: sar-style system stats, per-process series, and an exit record for every process — with rewind."
+repository = "https://github.com/TimelessMetrics/timeless-acct"
 
 [features]
 default = ["embedded", "http", "watch"]
-# Own a local SQLite database through the in-process timeless-libsql engine.
+# Own a local SQLite database through the in-process timeless-sqlite engine.
 embedded = ["dep:rusqlite", "dep:timeless-ext"]
 # Push to the Timeless planes, which is what the canvas reads.
 http = ["dep:ureq"]
@@ -29,9 +29,9 @@ signal-hook = "0.3"
 rusqlite = { version = "0.40.1", features = ["bundled"], optional = true }
 # Pinned: the engine's main may write a store no release reads, and
 # `cargo install --git` without --locked would take whatever main is that
-# day. This is timeless-libsql 0.15.0; moving it is a change of the store's
+# day. This is timeless-sqlite 0.15.0; moving it is a change of the store's
 # format, and goes in the changelog.
-timeless-ext = { git = "https://github.com/awksedgreep/timeless-libsql", rev = "efadcc867348024d130ad94a78e00b890da2139a", default-features = false, features = ["embedded"], optional = true }
+timeless-ext = { git = "https://github.com/TimelessMetrics/timeless-sqlite", rev = "84a70a5609ab8f00558f53f475f7cf99596dd17f", default-features = false, features = ["embedded"], optional = true }
 ratatui = { version = "0.29", optional = true }
 # How many columns a character takes on a terminal: two for most CJK and
 # emoji, none for a combining mark.

@@ -571,7 +571,7 @@ up past that only at the end. And never past the hours the coarsest
 rollup tier is not yet made from: the engine makes a bucket once, from
 the raw samples there are when the bucket is done, and a bucket made
 from part of its hour is wrong without saying so
-([timeless-libsql#313](https://github.com/awksedgreep/timeless-libsql/issues/313)). Within a kind, the oldest first, a tenth of what is held at a
+([timeless-sqlite#313](https://github.com/TimelessMetrics/timeless-sqlite/issues/313)). Within a kind, the oldest first, a tenth of what is held at a
 time, so that it converges in a few rounds. Pruning is chunk-granular;
 a chunk that reaches past the cutoff stays whole, and a round that moved
 nothing doubles its step rather than giving up. A rollup tier is judged
@@ -796,12 +796,12 @@ viewer at 2.85 GB.
 The logs engine hands over every record it is asked for before the first
 can be looked at, at about ten kilobytes each: to count that hour took
 the same four seconds and the same memory as to read it
-([timeless-libsql#77](https://github.com/awksedgreep/timeless-libsql/issues/77)).
+([timeless-sqlite#77](https://github.com/TimelessMetrics/timeless-sqlite/issues/77)).
 Three things it does do are what the viewer now asks for.
 
 It stops at a number it is given, if the stretch is given with both its
 ends in it; with `ts < ?` for an end it reads everything
-([#89](https://github.com/awksedgreep/timeless-libsql/issues/89)). So the exits
+([#89](https://github.com/TimelessMetrics/timeless-sqlite/issues/89)). So the exits
 with nothing looked for are one question, of the last two hundred, and
 an hour costs what a minute does.
 

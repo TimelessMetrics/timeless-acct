@@ -1,7 +1,7 @@
 # timeless-acct
 
 **System and process accounting history for Linux, in
-[timeless-libsql](https://github.com/awksedgreep/timeless-libsql).**
+[timeless-sqlite](https://github.com/TimelessMetrics/timeless-sqlite).**
 
 `timeless-acct` records five things:
 
@@ -15,8 +15,8 @@
 - a **trace for every job**: each build, each pipeline, each run of a
   service, as the tree of processes it was.
 
-It stores them in timeless-libsql, so they can be put on a
-[Timeless canvas](https://github.com/awksedgreep/timeless_canvas) and the
+It stores them in timeless-sqlite, so they can be put on a
+[Timeless canvas](https://github.com/TimelessMetrics/timeless_canvas) and the
 timeline dragged back: what was this host doing, and which process was
 doing it, at 03:12 last Tuesday.
 
@@ -92,7 +92,7 @@ $ timeless-acct trees --comm cc1
 
 ## Getting started
 
-From a [release](https://github.com/awksedgreep/timeless-acct/releases),
+From a [release](https://github.com/TimelessMetrics/timeless-acct/releases),
 for x86_64 or aarch64 Linux with glibc 2.35 or later:
 
 ```sh
@@ -109,7 +109,7 @@ sudo dist/install.sh
 ```
 
 Building takes Rust 1.88 or later and a C compiler (SQLite is built in),
-and fetches the storage engine, timeless-libsql, from GitHub at the
+and fetches the storage engine, timeless-sqlite, from GitHub at the
 commit `Cargo.toml` pins. It runs on Linux only.
 
 That installs the collector as a service and starts it recording. Log out
@@ -194,7 +194,7 @@ later to account a multi-threaded process as one process.
 - **The end of a series.** Nothing marks a process's series as over, so a
   reader has to be told how far back to look: see
   [Reading with PromQL](docs/running.md#reading-with-promql). It takes the plane as well:
-  [timeless-libsql#83](https://github.com/awksedgreep/timeless-libsql/issues/83).
+  [timeless-sqlite#83](https://github.com/TimelessMetrics/timeless-sqlite/issues/83).
 - **Fans and batteries** are collected where the kernel has them, and were
   tested against a host that has neither.
 - **Proportional memory** (PSS). `proc_rss_bytes` counts shared pages once

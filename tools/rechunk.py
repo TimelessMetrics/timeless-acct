@@ -16,7 +16,7 @@ directory and removed.
 import os, sqlite3, subprocess, sys, tempfile
 from collections import defaultdict
 
-# The timeless extension, without its suffix: build it in timeless-libsql
+# The timeless extension, without its suffix: build it in timeless-sqlite
 # with `cargo build --release -p timeless-ext`.
 EXT = os.environ.get("TIMELESS_EXT") or sys.exit(
     "set TIMELESS_EXT to the path of libtimeless_ext, without .so")

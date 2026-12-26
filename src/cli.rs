@@ -8,9 +8,9 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 #[command(
     name = "timeless-acct",
     version,
-    about = "Linux system and process accounting history in timeless-libsql",
+    about = "Linux system and process accounting history in timeless-sqlite",
     long_about = "Records what sar records, a set of series for every long-lived process, \
-                  and an accounting record for every process that ends, into timeless-libsql: \
+                  and an accounting record for every process that ends, into timeless-sqlite: \
                   either a local store, or the Timeless planes that the canvas reads."
 )]
 pub struct Cli {

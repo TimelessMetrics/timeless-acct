@@ -91,7 +91,7 @@ The collector says at its start what it was refused.
 ## In a container
 
 On a host whose services all run as containers, the collector can be one
-too: `ghcr.io/awksedgreep/timeless-acct`, built from each version tag. It
+too: `ghcr.io/timelessmetrics/timeless-acct`, built from each version tag. It
 is a host agent in an image, not a contained application, and needs what
 the service needs from the host:
 
@@ -102,7 +102,7 @@ sudo podman run -d --name timeless-acct \
   --security-opt no-new-privileges --read-only \
   -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro \
   -v /var/lib/timeless-acct:/var/lib/timeless-acct \
-  ghcr.io/awksedgreep/timeless-acct:0.3.0
+  ghcr.io/timelessmetrics/timeless-acct:0.3.0
 
 sudo podman exec -it timeless-acct timeless-acct watch
 ```
@@ -267,7 +267,7 @@ Retention and rollups apply when a store is created; a store made with
 other settings keeps them, and there is no message. Making the flags the
 store's settings on every start needs the engine to take a new window
 for samples and spans as it does for records
-([timeless-libsql#91](https://github.com/awksedgreep/timeless-libsql/issues/91)).
+([timeless-sqlite#91](https://github.com/TimelessMetrics/timeless-sqlite/issues/91)).
 For the planes, the windows are the planes' own settings, and the same
 ones.
 

@@ -1,4 +1,4 @@
-//! timeless-acct: system and process accounting history in timeless-libsql.
+//! timeless-acct: system and process accounting history in timeless-sqlite.
 
 mod accounting;
 mod caps;

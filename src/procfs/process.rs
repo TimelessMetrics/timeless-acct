@@ -442,7 +442,7 @@ mod tests {
             vec![
                 "git",
                 "clone",
-                "https://github.com/awksedgreep/timeless-libsql",
+                "https://github.com/TimelessMetrics/timeless-sqlite",
             ],
             vec!["ssh", "mark@host"],
             vec!["rsync", "-a", "user@host:/srv/", "/backup/"],

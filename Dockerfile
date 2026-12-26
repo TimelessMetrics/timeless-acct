@@ -20,8 +20,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/target/release/timeless-acct /usr/bin/timeless-acct
 COPY --from=build /src/LICENSE /src/THIRD-PARTY-LICENSES /usr/share/doc/timeless-acct/
-LABEL org.opencontainers.image.source="https://github.com/awksedgreep/timeless-acct" \
-      org.opencontainers.image.description="System and process accounting history for Linux, in timeless-libsql" \
+LABEL org.opencontainers.image.source="https://github.com/TimelessMetrics/timeless-acct" \
+      org.opencontainers.image.description="System and process accounting history for Linux, in timeless-sqlite" \
       org.opencontainers.image.licenses="MIT"
 # The host's store, mounted from the host so that it outlives the container.
 VOLUME /var/lib/timeless-acct

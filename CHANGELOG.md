@@ -13,7 +13,7 @@
 ### Upgrading
 
 - **The store is upgraded in place, one way.** The collector now uses
-  timeless-libsql 0.15.0, and on its first start brings the store's
+  timeless-sqlite 0.15.0, and on its first start brings the store's
   tables over to it; compaction then writes chunks an older engine cannot
   read. A 0.2 binary cannot read the store afterwards, so copy it first
   if you may want to go back: stop the collector, then
@@ -180,7 +180,7 @@
 
 ## 0.2.3
 
-- The store engine is timeless-libsql 0.8.9 (from 0.8.6). Compaction
+- The store engine is timeless-sqlite 0.8.9 (from 0.8.6). Compaction
   sweeps end, are planned once, and merge small chunks: on the live
   workstation store raw samples went from 399 to 1,527 points a chunk and
   from 0.38 to 0.18 bytes a sample, and the collector's memory from about
@@ -261,7 +261,7 @@
   lookback from the store. (#9)
 - The engine is the one with series removed by retention, rollup chunks
   merged, and a changed window applied at the next pass
-  (timeless-libsql `5bca399`). With the defaults, a series now goes with
+  (timeless-sqlite `5bca399`). With the defaults, a series now goes with
   its hourly rollup after 180 days instead of staying forever.
 
 - The viewer's day-long timeline tells both ends with their day. It

@@ -1,5 +1,5 @@
 # Build the container image from a version tag and publish it to GHCR, as
-# ghcr.io/awksedgreep/timeless-acct:<version> and :latest.
+# ghcr.io/timelessmetrics/timeless-acct:<version> and :latest.
 name: image
 
 on:
